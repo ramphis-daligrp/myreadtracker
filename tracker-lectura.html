@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Lectura 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #f5efe0;
+    --parchment-dark: #e8dcc8;
+    --ink: #1a1208;
+    --ink-light: #3d2f1a;
+    --rust: #8b3a1a;
+    --gold: #c8962a;
+    --gold-light: #e8b84b;
+    --sage: #4a5e42;
+    --c1: #5a9e3a;
+    --c2: #b8861a;
+    --c3: #c04a18;
+    --c4: #8a1a2e;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--ink);
+    background-image:
+      radial-gradient(ellipse at 15% 60%, rgba(139,58,26,.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 15%, rgba(200,150,42,.12) 0%, transparent 50%);
+    min-height: 100vh;
+    font-family: 'EB Garamond', serif;
+    color: var(--ink);
+    padding: 40px 20px;
+  }
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--parchment);
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 0 6px var(--ink), 0 0 0 8px var(--gold), 0 30px 80px rgba(0,0,0,.6);
+    padding: 50px 60px;
+    position: relative;
+    animation: reveal .7s ease-out;
+  }
+  @keyframes reveal { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  .corner { position:absolute; width:40px; height:40px; border-color:var(--gold); border-style:solid; opacity:.6; }
+  .tl { top:16px; left:16px; border-width:2px 0 0 2px; }
+  .tr { top:16px; right:16px; border-width:2px 2px 0 0; }
+  .bl { bottom:16px; left:16px; border-width:0 0 2px 2px; }
+  .br { bottom:16px; right:16px; border-width:0 2px 2px 0; }
+
+  header { text-align:center; border-bottom:2px solid var(--gold); padding-bottom:28px; margin-bottom:32px; }
+  .eyebrow { font-size:10.5px; letter-spacing:6px; text-transform:uppercase; color:var(--rust); margin-bottom:10px; }
+  h1 { font-family:'Playfair Display',serif; font-size:2.7rem; font-weight:900; line-height:1.1; margin-bottom:6px; }
+  h1 em { color:var(--rust); font-style:italic; }
+  .tagline { font-size:.95rem; color:var(--ink-light); font-style:italic; margin-top:6px; }
+
+  /* Stats row */
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:28px; padding:22px; background:var(--parchment-dark); border:1px solid rgba(200,150,42,.4); position:relative; }
+  .sdiv { position:absolute; top:18%; bottom:18%; width:1px; background:var(--gold); opacity:.35; }
+  .sd1 { left:33.33%; } .sd2 { left:66.66%; }
+  .stat { text-align:center; }
+  .stat-n { font-family:'Playfair Display',serif; font-size:2.1rem; font-weight:700; color:var(--rust); display:block; }
+  .stat-l { font-size:.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--ink-light); }
+
+  /* Progress bar */
+  .prog-wrap { margin-bottom:32px; }
+  .prog-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:7px; }
+  .prog-head span { font-size:.75rem; letter-spacing:3px; text-transform:uppercase; color:var(--ink-light); }
+  .prog-head strong { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--rust); }
+  .pbar { height:11px; background:var(--parchment-dark); border:1px solid rgba(200,150,42,.4); overflow:hidden; }
+  .pfill { height:100%; background:linear-gradient(90deg,var(--rust),var(--gold)); transition:width .8s ease; }
+
+  /* Section header */
+  .sh { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; color:var(--ink); letter-spacing:1px; margin-bottom:14px; display:flex; align-items:center; gap:12px; }
+  .sh::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,var(--gold),transparent); opacity:.45; }
+
+  /* Legend */
+  .legend { display:flex; gap:18px; margin-bottom:18px; flex-wrap:wrap; }
+  .leg { display:flex; align-items:center; gap:6px; font-size:.75rem; letter-spacing:.5px; color:var(--ink-light); }
+  .ldot { width:10px; height:10px; border-radius:50%; }
+
+  /* Book list */
+  .books { display:flex; flex-direction:column; gap:5px; margin-bottom:40px; }
+
+  .bk {
+    display:grid;
+    grid-template-columns: 26px 10px 1fr 90px 100px 28px;
+    align-items:center;
+    gap:10px;
+    padding:9px 14px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:all .2s;
+    border-radius:2px;
+    position:relative;
+  }
+  .bk:hover { background:rgba(200,150,42,.07); border-color:rgba(200,150,42,.28); }
+  .bk.done { background:rgba(74,94,66,.08); border-color:rgba(74,94,66,.22); }
+  .bk.done .btitle { text-decoration:line-through; color:var(--sage); opacity:.75; }
+
+  .bnum { font-family:'Playfair Display',serif; font-size:.8rem; color:var(--gold); font-weight:700; text-align:right; }
+
+  .dbar-wrap { width:10px; display:flex; flex-direction:column; justify-content:center; align-items:center; height:36px; gap:2px; }
+  .dbar-seg { width:8px; height:7px; border-radius:1px; background:var(--parchment-dark); transition:.3s; }
+  .dbar-seg.lit { }
+
+  .binfo { min-width:0; }
+  .btitle { font-family:'Playfair Display',serif; font-size:.9rem; font-style:italic; color:var(--ink); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bauthor { font-size:.7rem; color:var(--ink-light); margin-top:1px; }
+
+  /* Score bar */
+  .score-bar { display:flex; align-items:center; gap:6px; }
+  .score-val { font-family:'Playfair Display',serif; font-size:.85rem; font-weight:700; min-width:24px; text-align:right; }
+  .score-track { flex:1; height:5px; background:var(--parchment-dark); border:1px solid rgba(0,0,0,.08); }
+  .score-fill { height:100%; transition:width .5s ease; }
+
+  /* Criteria mini breakdown (tooltip-like expand) */
+  .bweek { font-size:.68rem; letter-spacing:.8px; text-transform:uppercase; color:var(--gold); text-align:right; white-space:nowrap; }
+
+  .check-btn {
+    width:24px; height:24px; border:1.5px solid rgba(200,150,42,.55); background:transparent;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    font-size:12px; color:var(--sage); transition:all .2s; flex-shrink:0; border-radius:1px;
+  }
+  .check-btn:hover { background:rgba(200,150,42,.14); }
+  .check-btn.on { background:var(--sage); border-color:var(--sage); color:white; }
+
+  /* Criteria breakdown — shown on hover */
+  .criteria-row {
+    display:none;
+    grid-column: 1 / -1;
+    padding:10px 4px 4px;
+    border-top:1px solid rgba(200,150,42,.2);
+    margin-top:6px;
+  }
+  .bk.expanded .criteria-row { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+  .crit { text-align:center; }
+  .crit-name { font-size:.58rem; letter-spacing:1px; text-transform:uppercase; color:var(--ink-light); display:block; margin-bottom:4px; line-height:1.3; }
+  .crit-dots { display:flex; gap:2px; justify-content:center; }
+  .cdot { width:7px; height:7px; border-radius:50%; background:var(--parchment-dark); border:1px solid rgba(0,0,0,.1); }
+  .cdot.on { border-color:transparent; }
+
+  /* Timeline */
+  .timeline { margin-bottom:40px; }
+  .mgrid { display:grid; grid-template-columns:repeat(9,1fr); gap:6px; }
+  .mcol { text-align:center; }
+  .mname { font-size:.62rem; letter-spacing:2px; text-transform:uppercase; color:var(--ink-light); margin-bottom:5px; display:block; }
+  .mbooks { display:flex; flex-direction:column; gap:3px; }
+  .tlb { padding:5px 2px; font-size:.57rem; text-align:center; line-height:1.3; border:1px solid transparent; }
+
+  /* Footer */
+  .fq { text-align:center; padding-top:26px; border-top:1px solid rgba(200,150,42,.3); font-style:italic; color:var(--ink-light); font-size:.92rem; line-height:1.6; }
+  .fq cite { display:block; font-size:.72rem; letter-spacing:3px; text-transform:uppercase; font-style:normal; margin-top:7px; color:var(--gold); }
+
+  @media(max-width:640px){
+    .page{padding:28px 20px;}
+    h1{font-size:1.8rem;}
+    .mgrid{grid-template-columns:repeat(3,1fr);}
+    .bk{grid-template-columns:22px 10px 1fr 28px;}
+    .score-bar,.bweek{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+
+  <header>
+    <p class="eyebrow">Plan de lectura · 2025 — Clasificación por 7 criterios</p>
+    <h1>Veinte <em>libros,</em><br>un año</h1>
+    <p class="tagline">De Séneca a Nietzsche — ordenados por dificultad real</p>
+  </header>
+
+  <div class="stats">
+    <div class="sdiv sd1"></div><div class="sdiv sd2"></div>
+    <div class="stat"><span class="stat-n" id="sn-done">0</span><span class="stat-l">Leídos</span></div>
+    <div class="stat"><span class="stat-n" id="sn-rem">20</span><span class="stat-l">Pendientes</span></div>
+    <div class="stat"><span class="stat-n">38</span><span class="stat-l">Semanas</span></div>
+  </div>
+
+  <div class="prog-wrap">
+    <div class="prog-head"><span>Progreso total</span><strong id="pct">0 %</strong></div>
+    <div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+  </div>
+
+  <div class="sh">Lista de lectura <span style="font-size:.7rem;font-family:'EB Garamond';font-weight:400;color:var(--ink-light);letter-spacing:.5px;font-style:italic">(haz clic en un libro para ver el desglose de criterios)</span></div>
+  <div class="legend">
+    <div class="leg"><div class="ldot" style="background:var(--c1)"></div>Accesible (1.0–2.3)</div>
+    <div class="leg"><div class="ldot" style="background:var(--c2)"></div>Intermedio (2.4–3.2)</div>
+    <div class="leg"><div class="ldot" style="background:var(--c3)"></div>Desafiante (3.3–4.0)</div>
+    <div class="leg"><div class="ldot" style="background:var(--c4)"></div>Muy difícil (4.1+)</div>
+  </div>
+  <div class="books" id="bklist"></div>
+
+  <div class="timeline">
+    <div class="sh">Cronograma abril – diciembre</div>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+
+  <div class="fq">
+    "No debemos desear llegar al final del camino, sino avanzar en él cada día."
+    <cite>— Séneca</cite>
+  </div>
+</div>
+
+<script>
+// ─── BOOK DATA ─────────────────────────────────────────────────────────────
+// Criteria scores 1-5:
+// cc=Complejidad conceptual | di=Densidad ideas/pág | cl=Opacidad lenguaje
+// ch=Contexto histórico | et=Dificultad estructural | ci=Carga interpretativa | er=Exigencia reflexiva
+
+const books = [
+  { id:1,  title:"Caminar",                         author:"Henry David Thoreau",     cc:1,di:2,cl:1,ch:1,et:1,ci:1,er:2 },
+  { id:2,  title:"Sobre la amistad",                author:"Plutarco",                cc:2,di:2,cl:2,ch:2,et:1,ci:1,er:2 },
+  { id:3,  title:"Walden",                          author:"Henry David Thoreau",     cc:2,di:2,cl:2,ch:1,et:1,ci:2,er:3 },
+  { id:4,  title:"Sobre la clemencia",              author:"Séneca",                  cc:2,di:2,cl:2,ch:2,et:1,ci:2,er:2 },
+  { id:5,  title:"Sobre la ira y la serenidad",     author:"Séneca",                  cc:2,di:2,cl:2,ch:2,et:1,ci:2,er:2 },
+  { id:6,  title:"Sobre la felicidad y el ocio",    author:"Séneca",                  cc:2,di:2,cl:2,ch:2,et:1,ci:2,er:3 },
+  { id:7,  title:"El arte de la guerra",            author:"Sun Tzu",                 cc:2,di:3,cl:2,ch:2,et:2,ci:2,er:2 },
+  { id:8,  title:"El arte de tener siempre la razón",author:"Arthur Schopenhauer",   cc:2,di:3,cl:2,ch:2,et:2,ci:2,er:2 },
+  { id:9,  title:"Manual de vida",                  author:"Epicteto",                cc:3,di:3,cl:2,ch:2,et:3,ci:2,er:3 },
+  { id:10, title:"El príncipe",                     author:"Nicolás Maquiavelo",      cc:3,di:3,cl:2,ch:3,et:2,ci:3,er:3 },
+  { id:11, title:"Meditaciones",                    author:"Marco Aurelio",           cc:3,di:3,cl:2,ch:2,et:3,ci:3,er:4 },
+  { id:12, title:"Las paradojas de los estoicos",   author:"Cicerón",                 cc:3,di:3,cl:3,ch:3,et:2,ci:3,er:3 },
+  { id:13, title:"Manifiesto comunista",            author:"Marx & Engels",           cc:3,di:4,cl:3,ch:4,et:2,ci:3,er:4 },
+  { id:14, title:"Discurso del método",             author:"René Descartes",          cc:4,di:4,cl:3,ch:3,et:2,ci:4,er:4 },
+  { id:15, title:"Confesiones",                     author:"San Agustín",             cc:4,di:3,cl:3,ch:4,et:2,ci:4,er:4 },
+  { id:16, title:"El malestar en la cultura",       author:"Sigmund Freud",           cc:4,di:4,cl:3,ch:3,et:2,ci:4,er:5 },
+  { id:17, title:"El banquete",                     author:"Platón",                  cc:4,di:4,cl:3,ch:3,et:3,ci:4,er:5 },
+  { id:18, title:"El arte de la prudencia",         author:"Baltasar Gracián",        cc:3,di:5,cl:4,ch:3,et:4,ci:5,er:3 },
+  { id:19, title:"Tao Te Ching",                    author:"Lao Tse",                 cc:4,di:5,cl:4,ch:3,et:5,ci:5,er:4 },
+  { id:20, title:"Así habló Zaratustra",            author:"Friedrich Nietzsche",     cc:5,di:5,cl:5,ch:4,et:5,ci:5,er:5 },
+];
+
+// Compute avg score
+books.forEach(b => {
+  b.score = +((b.cc + b.di + b.cl + b.ch + b.et + b.ci + b.er) / 7).toFixed(1);
+});
+
+// Difficulty tier
+function tier(s) {
+  if (s <= 2.3) return 1;
+  if (s <= 3.2) return 2;
+  if (s <= 4.0) return 3;
+  return 4;
+}
+
+const tierColors = ['','#5a9e3a','#b8861a','#c04a18','#8a1a2e'];
+const tierBg    = ['','rgba(90,158,58,.1)','rgba(184,134,26,.1)','rgba(192,74,24,.1)','rgba(138,26,46,.1)'];
+const tierBdr   = ['','rgba(90,158,58,.35)','rgba(184,134,26,.35)','rgba(192,74,24,.35)','rgba(138,26,46,.35)'];
+const tierLabels= ['','Accesible','Intermedio','Desafiante','Muy difícil'];
+
+// Schedule: April → December
+const schedule = [
+  { name:"Abr", ids:[1,2]     },
+  { name:"May", ids:[3,4]     },
+  { name:"Jun", ids:[5,6]     },
+  { name:"Jul", ids:[7,8]     },
+  { name:"Ago", ids:[9,10]    },
+  { name:"Sep", ids:[11,12]   },
+  { name:"Oct", ids:[13,14]   },
+  { name:"Nov", ids:[15,16,17]},
+  { name:"Dic", ids:[18,19,20]},
+];
+
+const weekMap = {};
+let wk = 14;
+schedule.forEach(m => {
+  const perBook = m.ids.length === 3 ? 1.5 : 2;
+  m.ids.forEach((id,i) => {
+    const s = Math.round(wk + i * perBook);
+    const e = Math.round(s + perBook - 1);
+    weekMap[id] = `Sem. ${s}–${e}`;
+  });
+  wk += Math.round(m.ids.length * perBook);
+});
+
+// State
+let completed = [];
+try { completed = JSON.parse(localStorage.getItem('rdg25') || '[]'); } catch(e){}
+let expanded = null;
+
+function save() { try { localStorage.setItem('rdg25', JSON.stringify(completed)); } catch(e){} }
+
+function toggleDone(id, evt) {
+  evt.stopPropagation();
+  completed = completed.includes(id) ? completed.filter(x=>x!==id) : [...completed, id];
+  save(); render();
+}
+
+function toggleExpand(id) {
+  expanded = expanded === id ? null : id;
+  render();
+}
+
+const critKeys  = ['cc','di','cl','ch','et','ci','er'];
+const critNames = ['Conceptual','Densidad','Lenguaje','Contexto','Estructura','Interpretación','Reflexión'];
+const critTip   = [
+  'Complejidad conceptual',
+  'Densidad de ideas por página',
+  'Claridad / opacidad del lenguaje',
+  'Contexto histórico necesario',
+  'Dificultad de la estructura',
+  'Carga interpretativa',
+  'Exigencia reflexiva',
+];
+
+function dotColor(val, t) {
+  if (val >= 4) return tierColors[t];
+  if (val >= 3) return '#c8962a';
+  return '#aaa';
+}
+
+function render() {
+  const done = completed.length;
+  const pct  = Math.round(done / 20 * 100);
+  document.getElementById('sn-done').textContent = done;
+  document.getElementById('sn-rem').textContent  = 20 - done;
+  document.getElementById('pct').textContent      = pct + ' %';
+  document.getElementById('pfill').style.width    = pct + '%';
+
+  // Book list
+  document.getElementById('bklist').innerHTML = books.map(b => {
+    const isDone = completed.includes(b.id);
+    const t      = tier(b.score);
+    const isExp  = expanded === b.id;
+    const scoreW = ((b.score - 1) / 4 * 100).toFixed(0);
+
+    const critHTML = critKeys.map((k,i) => {
+      const v = b[k];
+      const dots = [1,2,3,4,5].map(n =>
+        `<div class="cdot${n<=v?' on':''}" style="${n<=v?'background:'+tierColors[t]:''}" title="${n}"></div>`
+      ).join('');
+      return `<div class="crit" title="${critTip[i]}">
+        <span class="crit-name">${critNames[i]}</span>
+        <div class="crit-dots">${dots}</div>
+      </div>`;
+    }).join('');
+
+    return `
+    <div class="bk${isDone?' done':''}${isExp?' expanded':''}"
+         style="${isExp?'background:'+tierBg[t]+';border-color:'+tierBdr[t]+';':''}"
+         onclick="toggleExpand(${b.id})">
+      <span class="bnum">${b.id}</span>
+      <div style="width:8px;height:32px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;">
+        <div style="width:8px;height:${(b.score/5*28).toFixed(0)}px;background:${isDone?'var(--sage)':tierColors[t]};transition:height .4s;border-radius:1px;"></div>
+      </div>
+      <div class="binfo">
+        <span class="btitle">${b.title}</span>
+        <span class="bauthor">${b.author}</span>
+      </div>
+      <div class="score-bar">
+        <span class="score-val" style="color:${tierColors[t]}">${b.score}</span>
+        <div class="score-track"><div class="score-fill" style="width:${scoreW}%;background:${tierColors[t]}"></div></div>
+      </div>
+      <span class="bweek">${weekMap[b.id]||''}</span>
+      <button class="check-btn${isDone?' on':''}"
+              onclick="toggleDone(${b.id},event)">${isDone?'✓':''}</button>
+      ${isExp ? `<div class="criteria-row">${critHTML}</div>` : ''}
+    </div>`;
+  }).join('');
+
+  // Timeline
+  document.getElementById('mgrid').innerHTML = schedule.map(m => {
+    const booksHTML = m.ids.map(id => {
+      const b = books[id-1];
+      const isDone = completed.includes(id);
+      const t = tier(b.score);
+      const bg = isDone ? 'rgba(74,94,66,.18)' : tierBg[t];
+      const bd = isDone ? 'rgba(74,94,66,.4)'  : tierBdr[t];
+      const col= isDone ? 'var(--sage)' : 'var(--ink-light)';
+      const short = b.title.split(' ').slice(0,3).join(' ') + (b.title.split(' ').length>3?'…':'');
+      return `<div class="tlb" style="background:${bg};border-color:${bd};color:${col}" title="${b.title} · ${tierLabels[t]} (${b.score}/5)">${short}</div>`;
+    }).join('');
+    return `<div class="mcol"><span class="mname">${m.name}</span><div class="mbooks">${booksHTML}</div></div>`;
+  }).join('');
+}
+
+render();
+</script>
+</body>
+</html>
